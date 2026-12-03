@@ -1,24 +1,22 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const mainNavigation = document.querySelector("#main-navigation");
+const navToggle = document.querySelector(".nav-toggle");
+const primaryNav = document.querySelector("#primary-nav");
 
-if (menuToggle && mainNavigation) {
-  menuToggle.addEventListener("click", () => {
-    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-    menuToggle.setAttribute("aria-label", isExpanded ? "Abrir menú" : "Cerrar menú");
-    mainNavigation.classList.toggle("is-open", !isExpanded);
+if (navToggle && primaryNav) {
+  navToggle.addEventListener("click", () => {
+    const expanded = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", String(!expanded));
+    navToggle.setAttribute("aria-label", expanded ? "Abrir navegación" : "Cerrar navegación");
+    primaryNav.classList.toggle("is-open", !expanded);
   });
 
-  mainNavigation.querySelectorAll("a").forEach((link) => {
+  primaryNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Abrir menú");
-      mainNavigation.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Abrir navegación");
+      primaryNav.classList.remove("is-open");
     });
   });
 }
 
-const yearElement = document.querySelector("#current-year");
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+const currentYear = document.querySelector("#current-year");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
