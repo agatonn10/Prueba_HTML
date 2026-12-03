@@ -68,8 +68,8 @@ create policy "Public reads available products" on public.products for select us
 
 -- El acceso administrativo se concede agregando el UUID del usuario autenticado a admin_users.
 drop policy if exists "Admins read admin roster" on public.admin_users;
-create policy "Admins read admin roster" on public.admin_users for select to authenticated
-using (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
+create policy "Users read own admin membership" on public.admin_users for select to authenticated
+using (user_id = auth.uid());
 
 create or replace function public.is_admin()
 returns boolean language sql stable security definer set search_path = public
